@@ -13,26 +13,26 @@ library(gtree)
 ```{r}
 library(gtree)
 game = new_game(
-  gameId = "UG_RandomOffer",
+  gameId = "miniUG_RandomOffer",
   options = make_game_options(verbose=TRUE),
-  params = list(numPlayers=2,natureProb = 0.5),
+  params = list(numPlayers=2,natureProb = 0.5, low=2, high=8, mid=5),
   stages = list(
-    stage("whoOffers",
+    stage("who_offers",
       nature = list(
         natureMove("offerType",c("nature","player"), probs = ~c(natureProb, 1-natureProb))
       )  
-    ),
-    stage("randomOffer",
-      condition = ~ offerType == "nature"
-      nature = list(
-        natureMove("natureOffer",0:1)
-      )
     ),
     stage("proposerStage",
       player=1,
       condition = ~ offerType == "player",
       actions = list(
         action("playerOffer",0:1)
+      )
+    ),
+    stage("randomOffer",
+      condition = ~ offerType == "nature"
+      nature = list(
+        natureMove("natureOffer",c("equal","unequal"))
       )
     ),
     stage("responderStage",
